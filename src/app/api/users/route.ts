@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import bcrypt from "bcryptjs";
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
 
-    const { name, email, password, roll } = body;
+    const { name, email, password } = body;
 
-    if (!name || !email || !password || roll) {
+    if (!name || !email || !password) {
       return NextResponse.json(
         {
           message: "All fields are required",
@@ -35,14 +36,16 @@ export async function POST(request: Request) {
       );
     }
 
-   const user = await prisma.user.create({
-  data: {
-    name,
-    email,
-    password,
-    roll,
-  },
-});
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const user = await prisma.user.create({
+      data: {
+        name,
+        email,
+        password: hashedPassword,
+        role: "STUDENT",
+      },
+    });
 
     return NextResponse.json(
       {
@@ -55,16 +58,16 @@ export async function POST(request: Request) {
     );
 
   } catch (error) {
-  console.error(error);
+    console.error(error);
 
-  return NextResponse.json(
-    {
-      message: "Something went wrong",
-      error: String(error),
-    },
-    {
-      status: 500,
-    }
-  );
-}
+    return NextResponse.json(
+      {
+        message: "Something went wrong",
+        error: String(error),
+      },
+      {
+        status: 500,
+      }
+    );
+  }
 }
