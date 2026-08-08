@@ -12,9 +12,9 @@ export default function Hero() {
   return (
     <section className="relative overflow-hidden">
       {/* Background Glow */}
-      <div className="absolute inset-0">
-        <div className="absolute left-20 top-20 h-72 w-72 rounded-full bg-cyan-500/20 blur-[120px]" />
-        <div className="absolute bottom-20 right-20 h-72 w-72 rounded-full bg-blue-600/20 blur-[120px]" />
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute left-1/2 top-20 h-96 w-96 -translate-x-1/2 rounded-full bg-cyan-500/10 blur-3xl" />
+        <div className="absolute right-10 top-40 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl" />
       </div>
 
       <div className="relative mx-auto flex max-w-7xl flex-col items-center px-6 py-28 text-center">
@@ -38,24 +38,33 @@ export default function Hero() {
         </p>
 
         <div className="mt-10 flex flex-wrap justify-center gap-5">
+          {/* Programs */}
           <Link
-            href="/programs"
+            href={{
+              pathname: "/programs",
+            }}
             className="flex items-center gap-2 rounded-xl bg-cyan-500 px-8 py-4 text-lg font-semibold transition hover:bg-cyan-400"
           >
             Explore Programs
             <ArrowRight className="h-5 w-5" />
           </Link>
 
+          {/* AI Assistant */}
           <Link
-            href="/dashboard/assistant"
+            href={{
+              pathname: "/dashboard/assistant",
+            }}
             className="flex items-center gap-2 rounded-xl border border-slate-700 px-8 py-4 text-lg transition hover:border-cyan-500 hover:text-cyan-400"
           >
             <BrainCircuit className="h-5 w-5" />
             AI Assistant
           </Link>
 
+          {/* Admin Dashboard */}
           <Link
-            href="/admin"
+            href={{
+              pathname: "/admin",
+            }}
             className="flex items-center gap-2 rounded-xl border border-purple-500/40 bg-purple-500/10 px-8 py-4 text-lg font-semibold text-purple-300 transition hover:border-purple-400 hover:bg-purple-500/20 hover:text-purple-200"
           >
             <ShieldCheck className="h-5 w-5" />
