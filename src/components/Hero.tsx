@@ -1,20 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Sparkles, BrainCircuit } from "lucide-react";
+import {
+  ArrowRight,
+  Sparkles,
+  BrainCircuit,
+  ShieldCheck,
+} from "lucide-react";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-slate-950 text-white">
-
+    <section className="relative overflow-hidden">
       {/* Background Glow */}
       <div className="absolute inset-0">
         <div className="absolute left-20 top-20 h-72 w-72 rounded-full bg-cyan-500/20 blur-[120px]" />
-        <div className="absolute right-20 bottom-20 h-72 w-72 rounded-full bg-blue-600/20 blur-[120px]" />
+        <div className="absolute bottom-20 right-20 h-72 w-72 rounded-full bg-blue-600/20 blur-[120px]" />
       </div>
 
       <div className="relative mx-auto flex max-w-7xl flex-col items-center px-6 py-28 text-center">
-
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-sm text-cyan-300">
           <Sparkles className="h-4 w-4" />
           Next Generation AI Learning Platform
@@ -35,7 +38,6 @@ export default function Hero() {
         </p>
 
         <div className="mt-10 flex flex-wrap justify-center gap-5">
-
           <Link
             href="/programs"
             className="flex items-center gap-2 rounded-xl bg-cyan-500 px-8 py-4 text-lg font-semibold transition hover:bg-cyan-400"
@@ -52,12 +54,17 @@ export default function Hero() {
             AI Assistant
           </Link>
 
+          <Link
+            href="/admin"
+            className="flex items-center gap-2 rounded-xl border border-purple-500/40 bg-purple-500/10 px-8 py-4 text-lg font-semibold text-purple-300 transition hover:border-purple-400 hover:bg-purple-500/20 hover:text-purple-200"
+          >
+            <ShieldCheck className="h-5 w-5" />
+            Admin Dashboard
+          </Link>
         </div>
 
         {/* Stats */}
-
         <div className="mt-20 grid w-full max-w-5xl grid-cols-2 gap-6 md:grid-cols-4">
-
           <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
             <h2 className="text-4xl font-bold text-cyan-400">50K+</h2>
             <p className="mt-2 text-slate-400">Students</p>
@@ -77,11 +84,9 @@ export default function Hero() {
             <h2 className="text-4xl font-bold text-purple-400">24/7</h2>
             <p className="mt-2 text-slate-400">AI Mentor</p>
           </div>
-
         </div>
-
       </div>
-
     </section>
   );
 }
+

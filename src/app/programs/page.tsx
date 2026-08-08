@@ -4,24 +4,25 @@ import CourseCard from "@/components/CourseCard";
 
 export default async function ProgramsPage() {
   const courses = await prisma.course.findMany({
-    orderBy: {
-      createdAt: "desc",
-    },
-  });
+  orderBy: {
+    createdAt: "desc",
+  },
+});
+
 
   const imageMap: Record<string, string> = {
-    "AI Engineering Masterclass":
-      "/images/courses/ai-engineering.jpg.jpeg",
+  "AI Engineering Masterclass":
+    "/images/courses/ai-engineering.jpg",
 
-    "Generative AI Development":
-      "/images/courses/generative-ai.jpg.jpeg",
+  "Generative AI Development":
+    "/images/courses/generative-ai.jpg",
 
-    "Machine Learning Fundamentals":
-      "/images/courses/machine-learning.jpg.jpeg",
+  "Machine Learning Fundamentals":
+    "/images/courses/machine-learning.jpg",
 
-    "AI Robotics":
-      "/images/courses/ai-robotics.jpg.jpeg",
-  };
+  "AI Robotics":
+    "/images/courses/ai-robotics.jpg",
+};
 
   return (
     <main className="min-h-screen bg-slate-950 text-white">

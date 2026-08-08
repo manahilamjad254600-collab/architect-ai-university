@@ -6,7 +6,7 @@ const projects = [
     title: "ArchitectAI University",
     description:
       "A complete AI-powered learning platform built with Next.js, Prisma, Neon, NextAuth, Tailwind CSS, and Gemini AI.",
-    image: "/images/projects/architectai.jpg",
+    image: "/images/projects/masterai.jpeg",
     technologies: [
       "Next.js",
       "TypeScript",
@@ -21,7 +21,7 @@ const projects = [
     title: "AI Resume Builder",
     description:
       "Generate professional resumes instantly using Artificial Intelligence.",
-    image: "/images/projects/resume-ai.jpg",
+    image: "/images/projects/resume.jpeg",
     technologies: [
       "Next.js",
       "OpenAI",
@@ -34,7 +34,7 @@ const projects = [
     title: "AI Image Generator",
     description:
       "Generate beautiful AI-powered artwork and illustrations from text prompts.",
-    image: "/images/projects/image-generator.jpg",
+    image: "/images/projects/imagegen.jpeg",
     technologies: [
       "Next.js",
       "Gemini",
@@ -47,7 +47,7 @@ const projects = [
     title: "AI Portfolio Generator",
     description:
       "Create stunning developer portfolios automatically using AI.",
-    image: "/images/projects/portfolio-ai.jpg",
+    image: "/images/projects/portfolio.jpeg",
     technologies: [
       "Next.js",
       "TypeScript",
