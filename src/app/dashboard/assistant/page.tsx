@@ -46,36 +46,41 @@ export default function AssistantPage() {
 
       const data = await res.json();
 
-      setMessages((prev) => [
-        ...prev,
-        {
-          role: "assistant",
-          text: data.reply,
-        },
-      ]);
-    } catch {
-      setMessages((prev) => [
-        ...prev,
-        {
-          role: "assistant",
-          text: "❌ Something went wrong. Please try again.",
-        },
-      ]);
-    }
+      if (!res.ok) {
+        throw new Error(data.error || data.reply || "AI request failed");
+      }
 
-    setLoading(false);
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          text: data.reply || "I couldn't generate a response.",
+        },
+      ]);
+    } catch (error) {
+      console.error("Assistant error:", error);
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          text: "❌ AI service error. Please check the server or Gemini API configuration.",
+        },
+      ]);
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 text-white">
-      <div className="mx-auto flex h-screen max-w-5xl flex-col p-6">
+    <main className="min-h-screen bg-slate-950 px-6 py-12 text-white">
+      <div className="mx-auto flex min-h-[80vh] max-w-5xl flex-col">
 
         <h1 className="mb-6 text-4xl font-bold">
           🤖 ArchitectAI Assistant
         </h1>
 
         <div className="flex-1 overflow-y-auto rounded-3xl border border-slate-800 bg-slate-900 p-6">
-
           <div className="space-y-6">
 
             {messages.map((message, index) => (
@@ -114,11 +119,9 @@ export default function AssistantPage() {
             )}
 
           </div>
-
         </div>
 
         <div className="mt-6 flex gap-4">
-
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -134,14 +137,14 @@ export default function AssistantPage() {
           <button
             onClick={sendMessage}
             disabled={loading}
-            className="rounded-xl bg-cyan-500 px-6 hover:bg-cyan-400 disabled:opacity-50"
+            className="rounded-xl bg-cyan-500 px-6 text-slate-950 hover:bg-cyan-400 disabled:opacity-50"
           >
             <Send />
           </button>
-
         </div>
 
       </div>
     </main>
   );
 }
+
