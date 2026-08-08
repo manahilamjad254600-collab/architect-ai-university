@@ -1,28 +1,45 @@
 import { GoogleGenAI } from "@google/genai";
 import { NextResponse } from "next/server";
 
+const apiKey = process.env.GEMINI_API_KEY;
+
+if (!apiKey) {
+  console.error("GEMINI_API_KEY is missing from environment variables.");
+}
+
 const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY!,
+  apiKey: apiKey || "",
 });
 
 export async function POST(req: Request) {
   try {
     const { message } = await req.json();
 
+    if (!message || typeof message !== "string") {
+      return NextResponse.json(
+        {
+          reply: "Please enter a valid question.",
+        },
+        {
+          status: 400,
+        }
+      );
+    }
+
     const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash-lite",
+      model: "gemini-2.5-flash",
       contents: message,
     });
 
     return NextResponse.json({
-      reply: response.text,
+      reply: response.text || "I couldn't generate a response.",
     });
   } catch (error) {
-    console.error(error);
+    console.error("Gemini API Error:", error);
 
     return NextResponse.json(
       {
-        reply: "Something went wrong.",
+        reply: "AI service is currently unavailable. Please try again.",
       },
       {
         status: 500,
@@ -30,3 +47,4 @@ export async function POST(req: Request) {
     );
   }
 }
+
